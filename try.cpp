@@ -1,6 +1,5 @@
 #include <iostream>
 #include <algorithm>
-using namespace std;
 
 class dynamic {
 protected:
@@ -10,7 +9,7 @@ protected:
 public:
     dynamic(int n) {
         if (n <= 0) {
-            cout << "Size must be more than '0'" << endl;
+            std::cout << "Size must be more than '0'" << std::endl;
             size = 0;
             data = nullptr;
         } else {
@@ -37,11 +36,11 @@ public:
 
     void set_value(int index, int value) {
         if (index < 0 || index >= size) {
-            cout << "Index is out of range" << endl;
+            std::cout << "Index is out of range" << std::endl;
             return;
         }
         if (value < -100 || value > 100) {
-            cout << "Value must be from -100 to 100" << endl;
+            std::cout << "Value must be from -100 to 100" << std::endl;
             return;
         }
         data[index] = value;
@@ -49,7 +48,7 @@ public:
 
     int get_value(int index) const {
         if (index < 0 || index >= size) {
-            cout << "Index is out of range" << endl;
+            std::cout << "Index is out of range" << std::endl;
             return 0;
         }
         return data[index];
@@ -60,15 +59,15 @@ public:
     }
 
     void print() const {
-        cout << size << " lines of elements of the array:" << endl;
+        std::cout << size << " lines of elements of the array:" << std::endl;
         for (int i = 0; i < size; i++) {
-            cout << i << " - " << data[i] << endl;
+            std::cout << i << " - " << data[i] << std::endl;
         }
     }
 
     void add_value(int value) {
         if (value < -100 || value > 100) {
-            cout << "Value must be from -100 to 100" << endl;
+            std::cout << "Value must be from -100 to 100" << std::endl;
             return;
         }
 
@@ -89,7 +88,7 @@ public:
                 result.data[i] += other.data[i];
             }
             if (result.data[i] < -100 || result.data[i] > 100) {
-                cout << "Result out of range!" << endl;
+                std::cout << "Result out of range!" << std::endl;
                 return result;
             }
         }
@@ -103,7 +102,7 @@ public:
                 result.data[i] -= other.data[i];
             }
             if (result.data[i] < -100 || result.data[i] > 100) {
-                cout << "Result is out of range" << endl;
+                std::cout << "Result is out of range" << std::endl;
                 return result;
             }
         }
@@ -118,7 +117,7 @@ public:
 
     double average() const {
         if (size == 0) {
-            cout << "Cannot calculate average of empty array" << endl;
+            std::cout << "Cannot calculate average of empty array" << std::endl;
             return 0.0;
         }
         double sum = 0;
@@ -128,7 +127,7 @@ public:
 
     double median() const {
         if (size == 0) {
-            cout << "Cannot calculate median of empty array" << endl;
+            std::cout << "Cannot calculate median of empty array" << std::endl;
             return 0.0;
         }
         
@@ -137,7 +136,7 @@ public:
             temp[i] = data[i];
         }
         
-        sort(temp, temp + size);
+        std::sort(temp, temp + size);
 
         double med;
         if (size % 2 == 0)
@@ -151,7 +150,7 @@ public:
 
     int min() const {
         if (size == 0) {
-            cout << "Cannot get minimum of empty array" << endl;
+            std::cout << "Cannot get minimum of empty array" << std::endl;
             return 0;
         }
         int min_val = data[0];
@@ -162,7 +161,7 @@ public:
 
     int max() const {
         if (size == 0) {
-            cout << "Cannot get maximum of empty array" << endl;
+            std::cout << "Cannot get maximum of empty array" << std::endl;
             return 0;
         }
         int max_val = data[0];
@@ -173,7 +172,7 @@ public:
 };
 
 int main() {
-    cout << "Testing. . ." << endl;
+    std::cout << "Testing. . ." << std::endl;
 
     updated arr(5);
     arr.set_value(0, 98);
@@ -182,12 +181,12 @@ int main() {
     arr.set_value(3, 4);
     arr.set_value(4, 17);
 
-    cout << "Your array:" << endl;
+    std::cout << "Your array:" << std::endl;
     arr.print();
 
-    cout << "Average of the array: " << arr.average() << endl;
-    cout << "Median of the array: " << arr.median() << endl;
-    cout << "Minimum of the array: " << arr.min() << endl;
-    cout << "Maximum of the array: " << arr.max() << endl;
+    std::cout << "Average of the array: " << arr.average() << std::endl;
+    std::cout << "Median of the array: " << arr.median() << std::endl;
+    std::cout << "Minimum of the array: " << arr.min() << std::endl;
+    std::cout << "Maximum of the array: " << arr.max() << std::endl;
     return 0;
 }
